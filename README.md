@@ -6,7 +6,11 @@
   <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-F7931E?logo=scikitlearn&logoColor=white" />
   <img src="https://img.shields.io/badge/Domain-NLP-7952B3" />
   <img src="https://img.shields.io/badge/Models-2-0A7B83" />
-  <img src="https://img.shields.io/badge/Accuracy-89.64%25-success" />
+  <img src="https://img.shields.io/badge/Logistic%20Regression-89.64%25%20Accuracy-success" />
+  <img src="https://img.shields.io/badge/Logistic%20Regression-89.70%25%20F1-brightgreen" />
+  <img src="https://img.shields.io/badge/Naive%20Bayes-86.87%25%20Accuracy-blue" />
+  <img src="https://img.shields.io/badge/Naive%20Bayes-86.67%25%20F1-informational" />
+  <img src="https://img.shields.io/badge/Visualizations-11-7952B3" />
   <img src="https://img.shields.io/badge/Status-Completed-brightgreen" />
 </p>
 
@@ -41,7 +45,7 @@ The trained models are evaluated on a held-out test dataset. An interactive pred
 | Domain | Natural Language Processing |
 | Problem Type | Binary Text Classification |
 | Dataset | IMDb Large Movie Review Dataset |
-| Original Dataset Size | 50,000 training + 50,000 testing reviews |
+| Original Dataset Size | 50,000 reviews |
 | Final Dataset Size | 49,582 reviews |
 | Training Records | 24,781 |
 | Testing Records | 24,801 |
@@ -50,7 +54,7 @@ The trained models are evaluated on a held-out test dataset. An interactive pred
 | Machine Learning Models | Logistic Regression, Multinomial Naive Bayes |
 | Best Model | Logistic Regression |
 | Best Test Accuracy | 89.64% |
-| Visualizations | 10 exported charts |
+| Visualizations | 11 exported charts |
 | Interactive Interface | IPyWidgets |
 
 ## Table of Contents
@@ -67,11 +71,12 @@ The trained models are evaluated on a held-out test dataset. An interactive pred
 10. [Model Evaluation](#model-evaluation)
 11. [Interactive Sentiment Prediction](#interactive-sentiment-prediction)
 12. [Saved Models](#saved-models)
-13. [Project Structure](#project-structure)
-14. [How to Run the Project](#how-to-run-the-project)
-15. [Key Learnings](#key-learnings)
-16. [Limitations and Future Improvements](#limitations-and-future-improvements)
-17. [Conclusion](#conclusion)
+13. [Visualization Gallery](#visualization-gallery)
+14. [Project Structure](#project-structure)
+15. [How to Run the Project](#how-to-run-the-project)
+16. [Key Learnings](#key-learnings)
+17. [Limitations and Future Improvements](#limitations-and-future-improvements)
+18. [Conclusion](#conclusion)
 
 ---
 
@@ -154,7 +159,7 @@ The complete project follows this sequence:
 IMDb Movie Review Dataset
           |
           v
-   Data Loading
+     Data Loading
           |
           v
  Data Inspection and Cleaning
@@ -163,30 +168,30 @@ IMDb Movie Review Dataset
  Exploratory Data Analysis
           |
           v
-   Text Preprocessing
+    Text Preprocessing
           |
           v
-   TF-IDF Vectorization
+    TF-IDF Vectorization
           |
           v
-     Model Training
+      Model Training
           |
           v
-  +-----------------------+
-  |                       |
-  v                       v
+   +-----------------------+
+   |                       |
+   v                       v
 Logistic Regression   Multinomial Naive Bayes
-  |                       |
-  +-----------+-----------+
-              |
-              v
-       Model Evaluation
-              |
-              v
-    Interactive Prediction
-              |
-              v
-      Save Trained Models
+   |                       |
+   +-----------+-----------+
+               |
+               v
+        Model Evaluation
+               |
+               v
+     Interactive Prediction
+               |
+               v
+       Save Trained Models
 ```
 
 ## 5. Data Preparation and Cleaning
@@ -329,6 +334,16 @@ Word clouds provide a visual comparison of frequently occurring terms in both se
 - Words such as `great` have a stronger association with positive reviews.
 - Words such as `bad` occur more frequently in negative reviews.
 - Frequent word occurrence does not automatically imply sentiment importance.
+
+### 6.7 Logistic Regression Feature Importance
+
+![Logistic Regression Feature Importance](visualizations/logistic_regression_feature_importance.png)
+
+The feature-importance analysis examines the learned Logistic Regression coefficients to identify terms that contribute positively or negatively to the model's sentiment predictions.
+
+- Positive coefficients push predictions towards the positive class.
+- Negative coefficients push predictions towards the negative class.
+- Coefficients describe learned associations and do not imply that a word always has the same sentiment in every context.
 
 ## 7. Text Preprocessing
 
@@ -620,35 +635,84 @@ The saved components were reloaded and tested. Their predictions matched the ori
 
 The same preprocessing function must be applied to new reviews before using the saved vectorizer.
 
-## 13. Project Structure
+## 13. Visualization Gallery
+
+All 11 project visualizations are stored in the [`visualizations/`](visualizations/) folder.
+
+### 1. Sentiment Distribution
+
+![Sentiment Distribution](visualizations/sentiment_distribution.png)
+
+### 2. Review Word Count Distribution
+
+![Review Word Count Distribution](visualizations/review_word_count_distribution.png)
+
+### 3. Review Length by Sentiment
+
+![Review Length by Sentiment](visualizations/review_length_by_sentiment.png)
+
+### 4. Positive Top Words
+
+![Positive Top Words](visualizations/positive_top_words.png)
+
+### 5. Negative Top Words
+
+![Negative Top Words](visualizations/negative_top_words.png)
+
+### 6. Sentiment Wordcloud Comparison
+
+![Sentiment Wordcloud Comparison](visualizations/sentiment_wordcloud_comparison.png)
+
+### 7. Preprocessing Impact
+
+![Preprocessing Impact](visualizations/preprocessing_impact.png)
+
+### 8. Confusion Matrix Comparison
+
+![Confusion Matrix Comparison](visualizations/confusion_matrix_comparison.png)
+
+### 9. Model Performance Dashboard
+
+![Model Performance Dashboard](visualizations/model_performance_dashboard.png)
+
+### 10. Model Training Time Comparison
+
+![Model Training Time Comparison](visualizations/model_training_time_comparison.png)
+
+### 11. Logistic Regression Feature Importance
+
+![Logistic Regression Feature Importance](visualizations/logistic_regression_feature_importance.png)
+
+## 14. Project Structure
 
 ```text
-Movie_review_sentiment_classifier/
-│
-├── Movie_review_sentiment_classifier.ipynb
-├── README.md
-├── requirements.txt
-├── .gitignore
+Movie_Review_Sentiment_Classifier/
 │
 ├── saved_models/
 │   ├── logistic_regression_model.pkl
 │   ├── naive_bayes_model.pkl
 │   └── tfidf_vectorizer.pkl
 │
-└── visualizations/
-    ├── sentiment_distribution.png
-    ├── review_word_count_distribution.png
-    ├── review_length_by_sentiment.png
-    ├── positive_top_words.png
-    ├── negative_top_words.png
-    ├── sentiment_wordcloud_comparison.png
-    ├── preprocessing_impact.png
-    ├── confusion_matrix_comparison.png
-    ├── model_performance_dashboard.png
-    └── model_training_time_comparison.png
+├── visualizations/
+│   ├── confusion_matrix_comparison.png
+│   ├── logistic_regression_feature_importance.png
+│   ├── model_performance_dashboard.png
+│   ├── model_training_time_comparison.png
+│   ├── negative_top_words.png
+│   ├── positive_top_words.png
+│   ├── preprocessing_impact.png
+│   ├── review_length_by_sentiment.png
+│   ├── review_word_count_distribution.png
+│   ├── sentiment_distribution.png
+│   └── sentiment_wordcloud_comparison.png
+│
+├── .gitignore
+├── Movie_review_sentiment_classifier.ipynb
+├── README.md
+└── requirements.txt
 ```
 
-## 14. How to Run the Project
+## 15. How to Run the Project
 
 ### Option 1: Google Colab
 
@@ -692,7 +756,7 @@ jupyter notebook Movie_review_sentiment_classifier.ipynb
 
 Run the cells in order to reproduce the data preparation, EDA, preprocessing, feature extraction, model training and evaluation.
 
-## 15. Key Learnings
+## 16. Key Learnings
 
 This project provided practical experience in:
 
@@ -707,7 +771,7 @@ This project provided practical experience in:
 - Developing an interactive prediction interface.
 - Saving, reloading and validating trained models.
 
-## 16. Limitations and Future Improvements
+## 17. Limitations and Future Improvements
 
 ### Current Limitations
 
@@ -716,6 +780,7 @@ This project provided practical experience in:
 - Mixed-sentiment reviews can produce uncertain predictions.
 - The models use TF-IDF features rather than deep contextual language representations.
 - Predicted probabilities have not been calibrated.
+- Manual testing showed that the TF-IDF and Logistic Regression pipeline can struggle with some negated expressions, such as "not bad" and "did not enjoy". This is a known limitation of the current model, even though the training and inference preprocessing were verified to match.
 
 ### Future Improvements
 
@@ -723,21 +788,12 @@ This project provided practical experience in:
 - Explore LSTM and transformer-based models.
 - Investigate sarcasm and context-aware sentiment classification.
 - Apply probability calibration.
-- Develop a standalone Streamlit web application.
-- Add batch sentiment prediction for multiple reviews.
 - Explore model explainability techniques.
 
-## 17. Conclusion
+## 18. Conclusion
 
-The Movie Review Sentiment Classifier demonstrates how Natural Language Processing and supervised machine learning can be combined to analyse movie reviews.
-
-The project covers the complete workflow, beginning with dataset preparation and exploratory analysis, followed by text preprocessing, TF-IDF feature extraction, model development, evaluation and interactive prediction.
-
-Among the two implemented algorithms, **Logistic Regression achieved the best overall performance with 89.64% test accuracy and an F1-score of 89.70%.**
-
-The project also demonstrates the importance of preserving negation words, preventing data leakage and evaluating models using multiple metrics rather than accuracy alone.
-
-Overall, this project provides practical experience in building an end-to-end text classification system using Python and machine learning.
+The Movie Review Sentiment Classifier demonstrates an end-to-end NLP workflow using data cleaning, exploratory analysis, text preprocessing, TF-IDF feature extraction, model training, evaluation and interactive prediction.  
+Logistic Regression achieved the best overall test performance with **89.64% accuracy and an 89.70% F1-score**, outperforming Multinomial Naive Bayes on the overall classification metrics.
 
 ---
 
