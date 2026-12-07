@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef"><meta name="description" content="RevTix — Review Analytics. Fast movie-review sentiment analysis using your trained machine-learning models.">
+  <title>RevTix — Review Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#analyzer" aria-label="RevTix home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" role="img" aria-label=""><path d="M5 10.5 25.5 5l2 7.5L7 18z"/><path d="M7 17h21v11H7z"/><path d="m9 10 4-1.1m2 3.1 4-1.1m2 3.1 4-1.1"/></svg></span><span>RevTix</span></a>
+  <nav class="topnav" aria-label="Main navigation"><a class="nav-link active" href="#analyzer">Analyzer</a><a class="nav-link" href="#methodology">Methodology &amp; Metrics</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button></nav>
+</header>
+<main class="page-shell">
+  <section class="hero" aria-labelledby="pageTitle"><div><p class="eyebrow">IMDB · MACHINE LEARNING · TEXT CLASSIFICATION</p><h1 id="pageTitle">Understand the feeling<br class="desktop-break"> behind every review.</h1><p class="hero-copy">A fast, local sentiment analyser powered by your trained Logistic Regression and Naive Bayes models.</p></div><div class="hero-chip"><span class="status-dot"></span> Models loaded locally</div></section>
+  <section id="analyzer" class="workspace" aria-label="Sentiment analyzer">
+    <article class="panel input-panel">
+      <div class="panel-heading"><div><p class="eyebrow">01 / YOUR REVIEW</p><h2>Review Input</h2></div><span class="step-number">01</span></div>
+      <div class="examples" aria-label="Example reviews"><button class="example-chip" data-example="rave">Try a rave review</button><button class="example-chip" data-example="harsh">Try a harsh critique</button><button class="example-chip" data-example="tricky">Try a tricky phrase</button></div>
+      <label class="sr-only" for="reviewInput">Write or paste a movie review</label>
+      <textarea id="reviewInput" maxlength="10000" placeholder="Write or paste a movie review here..." spellcheck="true"></textarea>
+      <div class="input-meta"><span id="charCount">0 / 10,000 characters</span><span id="wordCount">0 words</span></div>
+      <div class="field-label-row"><label for="modelSelect">Model Selector</label><span class="field-hint">Choose one model to analyse</span></div>
+      <select id="modelSelect" class="model-select"><option value="logistic_regression">Logistic Regression · Recommended · 89.64% accuracy</option><option value="naive_bayes">Multinomial Naive Bayes · 86.87% accuracy</option></select>
+      <div id="selectionNote" class="selection-note" role="status">Selected: Logistic Regression. Press Analyse to run this model.</div>
+      <div class="action-row"><button id="analyseBtn" class="primary-btn" type="button"><span>Analyse Sentiment</span><span aria-hidden="true">↗</span></button><button id="compareBtn" class="secondary-btn" type="button">Compare both</button><button id="clearBtn" class="clear-btn" type="button">Clear</button></div>
+      <p class="keyboard-hint">Tip: Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to analyse.</p>
+      <div id="errorBox" class="error-box" role="alert" hidden></div>
+    </article>
+
+    <article class="panel result-panel" aria-live="polite">
+      <div class="panel-heading"><div><p class="eyebrow">02 / MODEL OUTPUT</p><h2>Sentiment Analysis Result</h2></div><span class="step-number">02</span></div>
+      <div id="emptyState" class="empty-state"><div class="empty-illustration" aria-hidden="true"><span>R</span><i></i><b></b></div><h3>Your result will appear here</h3><p>Enter a review, select a model, and run the analysis to see its predicted sentiment.</p><div class="empty-foot"><span class="status-dot"></span> Waiting for review</div></div>
+      <div id="loadingState" class="loading-state" hidden><div class="loader"></div><h3>Analysing your review</h3><p>Running the selected local model…</p></div>
+      <div id="singleResult" hidden>
+        <div class="result-topline"><span id="sentimentBadge" class="sentiment-badge positive">POSITIVE</span><div class="confidence-block"><span class="confidence-caption">Predicted-class probability</span><strong id="confidenceValue">—</strong></div></div>
+        <div class="progress-track" role="progressbar" aria-label="Predicted class probability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidenceTrack"><div id="confidenceBar" class="progress-fill"></div></div>
+        <p id="resultMeta" class="result-meta"></p>
+        <div class="probability-card"><div class="subcard-title">Class probabilities <span>Model output</span></div><div class="probability-row"><span><i class="legend-dot negative-dot"></i>Negative</span><strong id="negativeProb">—</strong></div><div class="probability-row"><span><i class="legend-dot positive-dot"></i>Positive</span><strong id="positiveProb">—</strong></div></div>
+        <details class="explain-details"><summary><span>How the model saw your text</span><span class="summary-hint">Optional · instant</span></summary><div class="cleaned-content"><p class="cleaned-note">Each line is a TF-IDF feature that pushed this model toward positive or negative sentiment. These are model signals, not guaranteed explanations.</p><div id="cleanedReview" class="insight-list"></div></div></details>
+        <p id="confidenceNote" class="fine-print"></p>
+      </div>
+      <div id="compareResult" hidden><div class="compare-intro"><span class="sentiment-badge neutral">MODEL COMPARISON</span><p>Both classifiers analysed the same cleaned review and TF-IDF feature vector.</p></div><div id="compareCards" class="compare-grid"></div><div id="agreementNote" class="agreement-note"></div><details class="explain-details"><summary><span>How the models saw your text</span><span class="summary-hint">Optional · instant</span></summary><div class="cleaned-content"><p class="cleaned-note">Feature signals are shown separately for each classifier.</p><div id="compareCleaned" class="compare-insights"></div></div></details></div>
+    </article>
+  </section>
+
+  <section id="methodology" class="method-section"><div class="section-heading"><div><p class="eyebrow">03 / UNDER THE HOOD</p><h2>Methodology &amp; Metrics</h2><p>The application uses the models and fitted TF-IDF vectorizer trained in your IMDb review project.</p></div><span class="section-tag">No external AI API</span></div>
+    <div class="method-grid"><article class="method-card"><span class="method-icon">01</span><h3>Text preprocessing</h3><p>Lowercase text, remove HTML and URLs, expand the project's listed contractions, extract alphabetic words, and remove stop words while retaining negations.</p></article><article class="method-card"><span class="method-icon">02</span><h3>TF-IDF features</h3><p>Uses your fitted vectorizer with up to 50,000 features and unigram/bigram features. It transforms new text without fitting again.</p></article><article class="method-card"><span class="method-icon">03</span><h3>Classification</h3><p>Runs the selected saved classifier. Compare mode shares one preprocessing pass and one TF-IDF transform between both models.</p></article></div>
+    <div class="metrics-heading"><div><p class="eyebrow">HELD-OUT TEST SET</p><h3>Model Performance</h3></div><p>Values reported by the training project</p></div>
+    <div class="metrics-table-wrap"><table class="metrics-table"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr></thead><tbody><tr><td>Logistic Regression <span class="recommended-tag">Recommended</span></td><td>89.64%</td><td>89.47%</td><td>89.94%</td><td>89.70%</td></tr><tr><td>Multinomial Naive Bayes</td><td>86.87%</td><td>88.30%</td><td>85.10%</td><td>86.67%</td></tr></tbody></table></div>
+    <p class="disclaimer">Important: these are evaluation metrics from the held-out dataset, not a promise that every new review will be classified correctly. Confidence values are model probabilities and may not be calibrated.</p>
+  </section>
+  <footer class="footer"><a class="brand footer-brand" href="#analyzer"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 10.5 25.5 5l2 7.5L7 18z"/><path d="M7 17h21v11H7z"/><path d="m9 10 4-1.1m2 3.1 4-1.1m2 3.1 4-1.1"/></svg></span><span>RevTix</span></a><span>Built with Python · Flask · scikit-learn</span><a href="#analyzer">Back to analyzer ↑</a></footer>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body></html>
