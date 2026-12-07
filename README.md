@@ -20,6 +20,10 @@
   Turning movie reviews into meaningful sentiment predictions using NLP and Machine Learning.
 </p>
 
+<p align="center">
+  <a href="https://revtix.onrender.com"><strong>Try RevTix – Live Application</strong></a>
+</p>
+
 ---
 
 ## Project Overview
@@ -36,6 +40,8 @@ The **Movie Review Sentiment Classifier** is an end-to-end Natural Language Proc
 The project uses the IMDb Large Movie Review Dataset, applies text preprocessing and TF-IDF feature extraction, and trains two supervised machine learning algorithms.
 
 The trained models are evaluated on a held-out test dataset. An interactive prediction interface is also developed to analyse custom movie reviews.
+
+The project includes **RevTix**, a Flask-based web application that allows users to analyse reviews, compare model predictions and understand which words influenced the sentiment classification.
 
 ## Project Snapshot
 
@@ -54,29 +60,33 @@ The trained models are evaluated on a held-out test dataset. An interactive pred
 | Machine Learning Models | Logistic Regression, Multinomial Naive Bayes |
 | Best Model | Logistic Regression |
 | Best Test Accuracy | 89.64% |
+| Best F1-score | 89.70% |
 | Visualizations | 11 exported charts |
-| Interactive Interface | IPyWidgets |
+| Notebook Interface | IPyWidgets |
+| Web Application | RevTix |
+| Web Framework | Flask |
+| Deployment | Render |
 
 ## Table of Contents
 
-1. [Project Objectives](#project-objectives)
-2. [Dataset Description](#dataset-description)
-3. [Tools and Technologies](#tools-and-technologies)
-4. [Project Workflow](#project-workflow)
-5. [Data Preparation and Cleaning](#data-preparation-and-cleaning)
-6. [Exploratory Data Analysis](#exploratory-data-analysis)
-7. [Text Preprocessing](#text-preprocessing)
-8. [TF-IDF Feature Extraction](#tf-idf-feature-extraction)
-9. [Model Development](#model-development)
-10. [Model Evaluation](#model-evaluation)
-11. [Interactive Sentiment Prediction](#interactive-sentiment-prediction)
-12. [Saved Models](#saved-models)
-13. [Visualization Gallery](#visualization-gallery)
-14. [Project Structure](#project-structure)
-15. [How to Run the Project](#how-to-run-the-project)
-16. [Key Learnings](#key-learnings)
-17. [Limitations and Future Improvements](#limitations-and-future-improvements)
-18. [Conclusion](#conclusion)
+1. [Project Objectives](#1-project-objectives)
+2. [Dataset Description](#2-dataset-description)
+3. [Tools and Technologies](#3-tools-and-technologies)
+4. [Project Workflow](#4-project-workflow)
+5. [Data Preparation and Cleaning](#5-data-preparation-and-cleaning)
+6. [Exploratory Data Analysis](#6-exploratory-data-analysis)
+7. [Text Preprocessing](#7-text-preprocessing)
+8. [TF-IDF Feature Extraction](#8-tf-idf-feature-extraction)
+9. [Model Development](#9-model-development)
+10. [Model Evaluation](#10-model-evaluation)
+11. [Interactive Sentiment Prediction](#11-interactive-sentiment-prediction)
+12. [RevTix – Web Application](#12-revtix--web-application)
+13. [Saved Models](#13-saved-models)
+14. [Project Structure](#14-project-structure)
+15. [How to Run the Project](#15-how-to-run-the-project)
+16. [Key Learnings](#16-key-learnings)
+17. [Limitations and Future Improvements](#17-limitations-and-future-improvements)
+18. [Conclusion](#18-conclusion)
 
 ---
 
@@ -94,6 +104,8 @@ The main objectives of this project are:
 - Evaluate and compare both models using standard classification metrics.
 - Develop an interactive interface for custom sentiment prediction.
 - Save trained models and the fitted vectorizer for future inference.
+- Develop a web application to make sentiment analysis accessible through a user-friendly interface.
+- Provide model comparison and feature-level explanations for predictions.
 
 ## 2. Dataset Description
 
@@ -146,10 +158,16 @@ The cleaned datasets maintain a nearly balanced distribution of positive and neg
 | Scikit-learn | TF-IDF and machine learning |
 | NLTK | Text preprocessing and stop words |
 | WordCloud | Word frequency visualization |
-| IPyWidgets | Interactive prediction interface |
+| IPyWidgets | Interactive notebook prediction interface |
 | Joblib | Saving and loading trained models |
 | Google Colab | Notebook execution environment |
 | Jupyter Notebook | Interactive development |
+| Flask | Web application backend |
+| HTML | Web page structure |
+| CSS | Web page styling |
+| JavaScript | Frontend interactions |
+| Gunicorn | Production WSGI server |
+| Render | Web application deployment |
 
 ## 4. Project Workflow
 
@@ -188,10 +206,16 @@ Logistic Regression   Multinomial Naive Bayes
         Model Evaluation
                |
                v
-     Interactive Prediction
+    Interactive Prediction
                |
                v
        Save Trained Models
+               |
+               v
+       RevTix Web Application
+               |
+               v
+       Deployment on Render
 ```
 
 ## 5. Data Preparation and Cleaning
@@ -407,31 +431,31 @@ TF-IDF measures the importance of a word in a document relative to its occurrenc
 
 ### TF-IDF Formula
 
-**Term Frequency:**
+**1. Term Frequency (TF)**
 
-\[
-TF(t,d)=\frac{\text{Count of term }t\text{ in document }d}
-{\text{Total terms in document }d}
-\]
+Measures how frequently a term appears in a document.
 
-**Inverse Document Frequency:**
+**TF(t, d) = Count of term t in document d / Total number of terms in document d**
 
-\[
-IDF(t)=\log\left(\frac{N}{DF(t)}\right)
-\]
+**2. Inverse Document Frequency (IDF)**
 
-**TF-IDF:**
+Measures how important a term is across the entire document collection.
 
-\[
-TFIDF(t,d)=TF(t,d)\times IDF(t)
-\]
+**IDF(t) = log(N / DF(t))**
+
+**3. TF-IDF**
+
+Combines Term Frequency and Inverse Document Frequency to calculate the importance of a term.
+
+**TF-IDF(t, d) = TF(t, d) × IDF(t)**
 
 Where:
 
-- \(t\) represents a term.
-- \(d\) represents a document.
-- \(N\) represents the total number of documents.
-- \(DF(t)\) represents the number of documents containing term \(t\).
+- `t` represents a term.
+- `d` represents a document.
+- `N` represents the total number of documents.
+- `DF(t)` represents the number of documents containing term `t`.
+- `log` represents the logarithm.
 
 ### Vectorizer Configuration
 
@@ -601,7 +625,121 @@ The mixed-review example demonstrates that a review containing both favourable a
 
 **Note:** Confidence refers to the predicted-class probability and is not necessarily a calibrated probability.
 
-## 12. Saved Models
+## 12. RevTix – Web Application
+
+<sub>Review Analytics</sub>
+
+**Live Application:** [https://revtix.onrender.com](https://revtix.onrender.com)
+
+RevTix is a web application developed to make the movie review sentiment classifier accessible through a simple and interactive interface.
+
+It uses the trained machine learning models and TF-IDF vectorizer to analyse user-provided movie reviews.
+
+### 12.1 Application Features
+
+- **Review Analysis:** Enter a movie review and analyse its sentiment.
+- **Model Selection:** Choose between Logistic Regression and Multinomial Naive Bayes.
+- **Model Comparison:** Compare predictions from both models for the same review.
+- **Sentiment Results:** View positive or negative predictions with probability information.
+- **Feature Explanations:** Understand which words contributed towards positive or negative sentiment.
+- **Sample Reviews:** Try different sample reviews, including positive, negative and tricky expressions.
+- **Light and Dark Modes:** Switch between two interface themes.
+- **Methodology and Metrics:** View information about the models and their evaluation results.
+- **Responsive Interface:** Access the application on desktop and mobile screens.
+
+### 12.2 How the Application Works
+
+1. The user enters a movie review.
+2. The Flask backend receives the review.
+3. The review is processed using the same preprocessing approach used during model development.
+4. The fitted TF-IDF vectorizer converts the processed text into numerical features.
+5. The selected machine learning model predicts the sentiment.
+6. The application returns the prediction and probability information.
+7. The feature explanation identifies influential words contributing to the prediction.
+
+### 12.3 Feature Explanation
+
+The **How the Model Saw Your Text** feature provides insight into the model's prediction.
+
+It displays words that contributed towards positive and negative sentiment, helping users understand how the Logistic Regression model interpreted the review.
+
+These contributions explain the model's learned associations and should not be treated as a complete explanation of human language or context.
+
+### 12.4 Application Screenshots
+
+#### 1. Light Mode Homepage
+
+![RevTix Light Mode Homepage](screenshots/01-light-mode-homepage.webp)
+
+#### 2. Dark Mode Homepage
+
+![RevTix Dark Mode Homepage](screenshots/02-dark-mode-homepage.webp)
+
+#### 3. Review Input
+
+![RevTix Review Input](screenshots/03-review-input.webp)
+
+#### 4. Positive Sentiment Result
+
+![RevTix Positive Sentiment Result](screenshots/04-positive-sentiment-result.webp)
+
+#### 5. Negative Sentiment Result
+
+![RevTix Negative Sentiment Result](screenshots/05-negative-sentiment-result.webp)
+
+#### 6. Feature Explanations
+
+![RevTix Feature Explanations](screenshots/06-feature-explanations.webp)
+
+#### 7. Model Comparison
+
+![RevTix Model Comparison](screenshots/07-model-comparison.webp)
+
+#### 8. Model Feature Comparison
+
+![RevTix Model Feature Comparison](screenshots/08-model-feature-comparison.webp)
+
+#### 9. Methodology and Metrics
+
+![RevTix Methodology and Metrics](screenshots/09-methodology-and-metrics.webp)
+
+#### 10. Rave Review – Positive Agreement
+
+![RevTix Rave Review](screenshots/10-rave-review-positive-agreement.webp)
+
+#### 11. Harsh Critique – Negative Agreement
+
+![RevTix Harsh Critique](screenshots/11-harsh-critique-negative-agreement.webp)
+
+#### 12. Tricky Phrase Analysis
+
+![RevTix Tricky Phrase Analysis](screenshots/12-tricky-phrase-analysis.webp)
+
+### 12.5 Application Technologies
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| Scikit-learn | Machine learning inference |
+| Joblib | Loading saved models |
+| HTML | Page structure |
+| CSS | Styling and responsive layout |
+| JavaScript | Frontend interactions |
+| Gunicorn | Production application server |
+| Render | Deployment platform |
+
+### 12.6 Deployment
+
+The application is deployed using Render.
+
+**Live URL:** [https://revtix.onrender.com](https://revtix.onrender.com)
+
+The application uses the saved machine learning models and vectorizer. It does not require a paid external AI API.
+
+**Deployment note:** The application uses Render's free service. The service may become inactive after a period without requests, so the first request after inactivity can take longer while it starts again.
+
+## 13. Saved Models
 
 The trained models and fitted TF-IDF vectorizer were saved using Joblib.
 
@@ -635,55 +773,9 @@ The saved components were reloaded and tested. Their predictions matched the ori
 
 The same preprocessing function must be applied to new reviews before using the saved vectorizer.
 
-## 13. Visualization Gallery
-
-All 11 project visualizations are stored in the [`visualizations/`](visualizations/) folder.
-
-### 1. Sentiment Distribution
-
-![Sentiment Distribution](visualizations/sentiment_distribution.png)
-
-### 2. Review Word Count Distribution
-
-![Review Word Count Distribution](visualizations/review_word_count_distribution.png)
-
-### 3. Review Length by Sentiment
-
-![Review Length by Sentiment](visualizations/review_length_by_sentiment.png)
-
-### 4. Positive Top Words
-
-![Positive Top Words](visualizations/positive_top_words.png)
-
-### 5. Negative Top Words
-
-![Negative Top Words](visualizations/negative_top_words.png)
-
-### 6. Sentiment Wordcloud Comparison
-
-![Sentiment Wordcloud Comparison](visualizations/sentiment_wordcloud_comparison.png)
-
-### 7. Preprocessing Impact
-
-![Preprocessing Impact](visualizations/preprocessing_impact.png)
-
-### 8. Confusion Matrix Comparison
-
-![Confusion Matrix Comparison](visualizations/confusion_matrix_comparison.png)
-
-### 9. Model Performance Dashboard
-
-![Model Performance Dashboard](visualizations/model_performance_dashboard.png)
-
-### 10. Model Training Time Comparison
-
-![Model Training Time Comparison](visualizations/model_training_time_comparison.png)
-
-### 11. Logistic Regression Feature Importance
-
-![Logistic Regression Feature Importance](visualizations/logistic_regression_feature_importance.png)
-
 ## 14. Project Structure
+
+The repository contains the original machine learning project and the RevTix web application.
 
 ```text
 Movie_Review_Sentiment_Classifier/
@@ -706,6 +798,41 @@ Movie_Review_Sentiment_Classifier/
 │   ├── sentiment_distribution.png
 │   └── sentiment_wordcloud_comparison.png
 │
+├── screenshots/
+│   ├── 01-light-mode-homepage.webp
+│   ├── 02-dark-mode-homepage.webp
+│   ├── 03-review-input.webp
+│   ├── 04-positive-sentiment-result.webp
+│   ├── 05-negative-sentiment-result.webp
+│   ├── 06-feature-explanations.webp
+│   ├── 07-model-comparison.webp
+│   ├── 08-model-feature-comparison.webp
+│   ├── 09-methodology-and-metrics.webp
+│   ├── 10-rave-review-positive-agreement.webp
+│   ├── 11-harsh-critique-negative-agreement.webp
+│   └── 12-tricky-phrase-analysis.webp
+│
+├── RevTix_UPDATED/
+│   └── RevTix/
+│       ├── app.py
+│       ├── config.py
+│       ├── requirements.txt
+│       ├── .gitignore
+│       ├── README_APP.md
+│       │
+│       ├── saved_models/
+│       │   ├── logistic_regression_model.pkl
+│       │   ├── naive_bayes_model.pkl
+│       │   └── tfidf_vectorizer.pkl
+│       │
+│       ├── templates/
+│       ├── static/
+│       │   ├── css/
+│       │   └── js/
+│       │
+│       ├── utils/
+│       └── tests/
+│
 ├── .gitignore
 ├── Movie_review_sentiment_classifier.ipynb
 ├── README.md
@@ -722,7 +849,7 @@ Movie_Review_Sentiment_Classifier/
 4. Update the dataset path if necessary.
 5. Execute the notebook cells in sequence.
 
-### Option 2: Run Locally
+### Option 2: Run the Notebook Locally
 
 **Step 1: Clone the repository**
 
@@ -756,6 +883,54 @@ jupyter notebook Movie_review_sentiment_classifier.ipynb
 
 Run the cells in order to reproduce the data preparation, EDA, preprocessing, feature extraction, model training and evaluation.
 
+### Option 3: Run RevTix Locally
+
+**Step 1: Navigate to the application directory**
+
+```bash
+cd RevTix_UPDATED/RevTix
+```
+
+**Step 2: Create a virtual environment**
+
+```bash
+python -m venv .venv
+```
+
+**Step 3: Activate the virtual environment**
+
+For Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Step 4: Install application dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**Step 5: Start the Flask application**
+
+```bash
+python -m flask --app app run
+```
+
+**Step 6: Open the application**
+
+Visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+### Live Application
+
+You can also access the deployed application directly:
+
+[Open RevTix – Review Analytics](https://revtix.onrender.com)
+
 ## 16. Key Learnings
 
 This project provided practical experience in:
@@ -770,6 +945,10 @@ This project provided practical experience in:
 - Interpreting classification metrics and confusion matrices.
 - Developing an interactive prediction interface.
 - Saving, reloading and validating trained models.
+- Connecting a trained machine learning model to a Flask backend.
+- Developing a frontend using HTML, CSS and JavaScript.
+- Creating feature-level explanations for model predictions.
+- Deploying a machine learning application using Render.
 
 ## 17. Limitations and Future Improvements
 
@@ -788,12 +967,21 @@ This project provided practical experience in:
 - Explore LSTM and transformer-based models.
 - Investigate sarcasm and context-aware sentiment classification.
 - Apply probability calibration.
-- Explore model explainability techniques.
+- Add batch sentiment prediction for multiple reviews.
+- Improve handling of negation and context-dependent expressions.
+- Explore additional model explainability techniques.
 
 ## 18. Conclusion
 
-The Movie Review Sentiment Classifier demonstrates an end-to-end NLP workflow using data cleaning, exploratory analysis, text preprocessing, TF-IDF feature extraction, model training, evaluation and interactive prediction.  
+The Movie Review Sentiment Classifier demonstrates an end-to-end NLP workflow using data cleaning, exploratory analysis, text preprocessing, TF-IDF feature extraction, model training, evaluation and interactive prediction.
+
+Two supervised machine learning algorithms, Logistic Regression and Multinomial Naive Bayes, were implemented and compared.
+
 Logistic Regression achieved the best overall test performance with **89.64% accuracy and an 89.70% F1-score**, outperforming Multinomial Naive Bayes on the overall classification metrics.
+
+The project was further extended into **RevTix**, a Flask-based web application that allows users to analyse movie reviews, compare model predictions and understand the words influencing sentiment classification.
+
+Overall, this project demonstrates the complete process of developing, evaluating, saving, explaining and deploying a machine learning-based sentiment analysis system.
 
 ---
 
@@ -803,4 +991,6 @@ Logistic Regression achieved the best overall test performance with **89.64% acc
   From raw movie reviews to meaningful sentiment predictions.
   <br><br>
   Built with Python | NLP | Machine Learning
+  <br><br>
+  <a href="https://revtix.onrender.com">Explore RevTix</a>
 </p>
